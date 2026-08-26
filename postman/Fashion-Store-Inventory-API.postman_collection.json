@@ -1,0 +1,203 @@
+{
+  "info": {
+    "name": "Fashion Store Inventory API",
+    "description": "Koleksi Postman untuk menguji seluruh endpoint Fashion Store Inventory API (Laravel).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://127.0.0.1:8000/api" }
+  ],
+  "item": [
+    {
+      "name": "Categories",
+      "item": [
+        {
+          "name": "Create Category - Success",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Tops\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/categories", "host": ["{{base_url}}"], "path": ["categories"] }
+          }
+        },
+        {
+          "name": "Create Category - Validation Error (name kosong)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/categories", "host": ["{{base_url}}"], "path": ["categories"] }
+          }
+        },
+        {
+          "name": "Get All Categories",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/categories", "host": ["{{base_url}}"], "path": ["categories"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "Create Product - Success",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Basic T-Shirt\",\n  \"price\": 89000,\n  \"stock_quantity\": 100,\n  \"category_id\": 1\n}"
+            },
+            "url": { "raw": "{{base_url}}/products", "host": ["{{base_url}}"], "path": ["products"] }
+          }
+        },
+        {
+          "name": "Create Product - Validation Error (name kosong)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\",\n  \"price\": 89000,\n  \"stock_quantity\": 100,\n  \"category_id\": 1\n}"
+            },
+            "url": { "raw": "{{base_url}}/products", "host": ["{{base_url}}"], "path": ["products"] }
+          }
+        },
+        {
+          "name": "Create Product - Validation Error (price negatif)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Basic T-Shirt\",\n  \"price\": -50000,\n  \"stock_quantity\": 100,\n  \"category_id\": 1\n}"
+            },
+            "url": { "raw": "{{base_url}}/products", "host": ["{{base_url}}"], "path": ["products"] }
+          }
+        },
+        {
+          "name": "Create Product - Validation Error (stock negatif)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Basic T-Shirt\",\n  \"price\": 89000,\n  \"stock_quantity\": -10,\n  \"category_id\": 1\n}"
+            },
+            "url": { "raw": "{{base_url}}/products", "host": ["{{base_url}}"], "path": ["products"] }
+          }
+        },
+        {
+          "name": "Create Product - Validation Error (category_id tidak valid)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Basic T-Shirt\",\n  \"price\": 89000,\n  \"stock_quantity\": 100,\n  \"category_id\": 999\n}"
+            },
+            "url": { "raw": "{{base_url}}/products", "host": ["{{base_url}}"], "path": ["products"] }
+          }
+        },
+        {
+          "name": "Get All Products",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/products", "host": ["{{base_url}}"], "path": ["products"] }
+          }
+        },
+        {
+          "name": "Get Product By ID - Success",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/products/1", "host": ["{{base_url}}"], "path": ["products", "1"] }
+          }
+        },
+        {
+          "name": "Get Product By ID - Not Found",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/products/9999", "host": ["{{base_url}}"], "path": ["products", "9999"] }
+          }
+        },
+        {
+          "name": "Update Product - Success",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Basic T-Shirt (Updated)\",\n  \"price\": 79000,\n  \"stock_quantity\": 120\n}"
+            },
+            "url": { "raw": "{{base_url}}/products/1", "host": ["{{base_url}}"], "path": ["products", "1"] }
+          }
+        },
+        {
+          "name": "Delete Product - Success",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{base_url}}/products/1", "host": ["{{base_url}}"], "path": ["products", "1"] }
+          }
+        },
+        {
+          "name": "Search Product by Name",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/products/search?name=shirt", "host": ["{{base_url}}"], "path": ["products", "search"], "query": [{ "key": "name", "value": "shirt" }] }
+          }
+        },
+        {
+          "name": "Search Product by Category",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/products/search?category_id=1", "host": ["{{base_url}}"], "path": ["products", "search"], "query": [{ "key": "category_id", "value": "1" }] }
+          }
+        },
+        {
+          "name": "Update Stock - Success",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"product_id\": 1,\n  \"quantity_sold\": 5\n}"
+            },
+            "url": { "raw": "{{base_url}}/products/update-stock", "host": ["{{base_url}}"], "path": ["products", "update-stock"] }
+          }
+        },
+        {
+          "name": "Update Stock - Error (stok tidak cukup)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"product_id\": 1,\n  \"quantity_sold\": 999999\n}"
+            },
+            "url": { "raw": "{{base_url}}/products/update-stock", "host": ["{{base_url}}"], "path": ["products", "update-stock"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Inventory",
+      "item": [
+        {
+          "name": "Get Total Inventory Value",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/inventory/value", "host": ["{{base_url}}"], "path": ["inventory", "value"] }
+          }
+        }
+      ]
+    }
+  ]
+}
