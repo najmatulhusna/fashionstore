@@ -224,3 +224,6 @@ fashionstore/
 │   └── Fashion-Store-Inventory-API.postman_collection.json
 └── README.md
 ```
+
+## Link Video Demonstrasi
+https://drive.google.com/file/d/1RwAq3P7pn0wz4aqaySGR8dzX-6uGEZ9z/view?usp=sharing
